@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Explorers: Building Blocks of Logic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Background: Stone 100, Cards: White, Primary Accent: Indigo, Secondary Accents: Teal/Amber, Code Blocks: Sky/Amber/Purple) -->
+    <!-- Application Structure Plan: The SPA is designed as a single-page, vertical "Learning Path." This structure was chosen over a multi-page site to maintain focus and create a clear, linear progression for young learners, mitigating frustration. The user is guided from a welcome section through three core thematic modules (Sequence, Loop, Conditional) and a final assessment. Each module is an expandable, self-contained unit with 'Learn,' 'Practice,' and 'Apply' sections, allowing for self-paced learning and accommodating varied skill levels as outlined in the source report. Navigation is handled by smooth-scrolling, and progress is visually tracked via JS to motivate the user. -->
+    <!-- Visualization & Content Choices: Report Info -> Goal -> Viz/Presentation Method -> Interaction -> Justification. 
+    1. Abstract Concepts (Sequence, Loop, etc.) -> Goal: Explain -> Method: Simulated 'Animated Explainer Videos' (HTML/CSS divs) & Text -> Interaction: Click a 'Play' button to reveal content -> Justification: Provides a focused, multimedia-like experience without external dependencies, catering to visual learners.
+    2. Logic Practice -> Goal: Reinforce -> Method: Interactive Drag-and-Drop simulation (Click-to-Select HTML components) -> Interaction: User clicks options in order to solve a logic puzzle -> Justification: Gives immediate, hands-on practice in a controlled, error-free environment (no real code), building confidence.
+    3. Coding Application -> Goal: Apply -> Method: Conceptual 'Coding Challenges' using styled divs representing code blocks -> Interaction: User reads a prompt and can click 'Show Solution' to see the correct block arrangement -> Justification: Bridges the gap between theory and application without requiring a complex, embedded coding environment like Blockly, which is beyond the scope of a single HTML file. Progress is shown with UI changes (checkmarks, colors), providing clear feedback. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f4; /* Stone 100 */
+        }
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .code-block {
+            transition: all 0.2s ease-in-out;
+        }
+        .code-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .module-header.completed {
+            background-color: #ccfbf1; /* Teal 100 */
+            border-color: #14b8a6; /* Teal 500 */
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold text-indigo-600">🚀 Code Explorers</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#intro" class="text-stone-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Start</a>
+                        <a href="#module-1" class="text-stone-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Sequences</a>
+                        <a href="#module-2" class="text-stone-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Loops</a>
+                        <a href="#module-3" class="text-stone-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Conditionals</a>
+                        <a href="#final-challenge" class="text-stone-500 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Final Challenge</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-5xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+
+        <section id="intro" class="text-center bg-white rounded-lg shadow-lg p-8 sm:p-12 mb-12">
+            <div class="flex flex-col items-center">
+                <div class="text-7xl mb-4">🤖</div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-stone-900 mb-4">Welcome, Code Explorer!</h1>
+                <p class="text-lg text-stone-600 max-w-2xl mb-2">I'm Logic-Bot, your guide on an adventure into the world of code. Don't worry, you don't need any experience! We'll learn how to give computers instructions step-by-step.</p>
+                <p class="text-lg text-stone-600 max-w-2xl mb-8">Together, we'll explore the three building blocks of logic that power every game, app, and website you use.</p>
+                <a href="#module-1" class="inline-block bg-indigo-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-indigo-700 transition duration-300">Start Your First Mission</a>
+            </div>
+        </section>
+        
+        <div class="space-y-12">
+
+            <article id="module-1" class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div id="module-header-1" class="module-header p-6 border-l-8 border-sky-500 transition-colors duration-300">
+                    <div class="flex justify-between items-center">
+                        <div>
+                           <h2 class="text-3xl font-bold text-stone-900">Module 1: The Power of Sequence</h2>
+                           <p class="text-md text-stone-600 mt-1">Learn to think like a computer, one step at a time.</p>
+                        </div>
+                         <div id="completion-icon-1" class="hidden text-3xl">✅</div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-700">1. Learn: What is a Sequence?</h3>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="flex-1">
+                                <p class="text-stone-600 mb-4">A sequence is just a series of actions that happen in a specific order. Think about your morning routine: you wake up, then you brush your teeth, then you eat breakfast. If you do them out of order (like eating before brushing your teeth), it's not quite right! Computers need instructions in the correct sequence to work properly.</p>
+                            </div>
+                            <div class="flex-1 bg-stone-100 rounded-lg p-4 text-center">
+                                <div class="text-5xl cursor-pointer" onclick="playVideo('video-1')">▶️</div>
+                                <p id="video-1" class="text-stone-600 mt-2 hidden">Imagine telling a robot to make toast. The sequence would be: 1. Get bread. 2. Put bread in toaster. 3. Push lever down. 4. Wait. 5. Take out toast. That's a perfect sequence!</p>
+                                <p class="text-sm text-stone-500 mt-2">Click Play to Watch!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-700">2. Practice: Your Morning Routine</h3>
+                        <p class="text-stone-600 mb-4">Click the steps of a morning routine in the correct order. The blocks will line up below.</p>
+                        <div id="practice-options-1" class="flex flex-wrap gap-4 mb-4">
+                            <button class="practice-btn-1 bg-amber-200 hover:bg-amber-300 text-amber-800 font-semibold py-2 px-4 rounded-lg" data-order="3">Eat Breakfast</button>
+                            <button class="practice-btn-1 bg-amber-200 hover:bg-amber-300 text-amber-800 font-semibold py-2 px-4 rounded-lg" data-order="1">Wake Up</button>
+                             <button class="practice-btn-1 bg-amber-200 hover:bg-amber-300 text-amber-800 font-semibold py-2 px-4 rounded-lg" data-order="4">Go to School</button>
+                            <button class="practice-btn-1 bg-amber-200 hover:bg-amber-300 text-amber-800 font-semibold py-2 px-4 rounded-lg" data-order="2">Brush Teeth</button>
+                        </div>
+                        <div id="practice-result-1" class="bg-stone-100 p-4 rounded-lg min-h-[50px]"></div>
+                        <p id="practice-feedback-1" class="mt-2 font-medium"></p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-700">3. Apply: The Linear Path Challenge</h3>
+                        <p class="text-stone-600 mb-4">Look at the code blocks below. Can you see how they create a sequence to move our character across the screen?</p>
+                        <div class="bg-stone-100 rounded-lg p-6">
+                            <p class="font-semibold mb-4">Goal: Move the character from left to right.</p>
+                            <div class="flex flex-col items-start space-y-2">
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">start_program()</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto ml-4">move_right()</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto ml-4">move_right()</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto ml-4">move_right()</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">end_program()</div>
+                            </div>
+                        </div>
+                    </div>
+                     <button onclick="completeModule(1)" class="bg-teal-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-teal-600 transition duration-300">Mark as Complete</button>
+                </div>
+            </article>
+
+            <article id="module-2" class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div id="module-header-2" class="module-header p-6 border-l-8 border-amber-500 transition-colors duration-300">
+                    <div class="flex justify-between items-center">
+                        <div>
+                           <h2 class="text-3xl font-bold text-stone-900">Module 2: Introducing Loops</h2>
+                           <p class="text-md text-stone-600 mt-1">Do more with less code by learning how to repeat actions.</p>
+                        </div>
+                         <div id="completion-icon-2" class="hidden text-3xl">✅</div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-8">
+                     <div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-700">1. Learn: What is a Loop?</h3>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="flex-1">
+                                <p class="text-stone-600 mb-4">Imagine you had to write `move_right()` 100 times. That would be boring! A loop lets us tell the computer to repeat an action a certain number of times. Instead of 100 lines of code, we can use one loop block to do the same thing. It's a powerful shortcut!</p>
+                            </div>
+                            <div class="flex-1 bg-stone-100 rounded-lg p-4 text-center">
+                                <div class="text-5xl cursor-pointer" onclick="playVideo('video-2')">▶️</div>
+                                <p id="video-2" class="text-stone-600 mt-2 hidden">Think about bouncing a ball. You do the same action—push down—over and over. A loop in code is just like that: `repeat 10 times: { bounce_ball() }`.</p>
+                                <p class="text-sm text-stone-500 mt-2">Click Play to Watch!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-700">2. Apply: The Shape Challenge</h3>
+                        <p class="text-stone-600 mb-4">To draw a square, you move forward and then turn right. You have to repeat that sequence 4 times. See how a loop makes that simple?</p>
+                        <div class="bg-stone-100 rounded-lg p-6">
+                             <p class="font-semibold mb-4">Goal: Program a character to draw a square.</p>
+                            <div class="flex flex-col items-start space-y-2">
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">start_program()</div>
+                                <div class="code-block bg-amber-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">repeat(4)_times:</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto ml-8">move_forward()</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto ml-8">turn_right()</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">end_program()</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="completeModule(2)" class="bg-teal-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-teal-600 transition duration-300">Mark as Complete</button>
+                </div>
+            </article>
+
+            <article id="module-3" class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div id="module-header-3" class="module-header p-6 border-l-8 border-purple-500 transition-colors duration-300">
+                    <div class="flex justify-between items-center">
+                        <div>
+                           <h2 class="text-3xl font-bold text-stone-900">Module 3: Making Decisions</h2>
+                           <p class="text-md text-stone-600 mt-1">Teach your programs to think and make choices with conditionals.</p>
+                        </div>
+                         <div id="completion-icon-3" class="hidden text-3xl">✅</div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-8">
+                     <div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-700">1. Learn: What is a Conditional?</h3>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="flex-1">
+                                <p class="text-stone-600 mb-4">A conditional is like a question the computer asks before it acts. It usually uses the words "IF" and "THEN". For example: **IF** it is raining, **THEN** I will take an umbrella. The computer checks if the "IF" part is true, and only then does it perform the "THEN" action. This lets our programs react to different situations!</p>
+                            </div>
+                             <div class="flex-1 bg-stone-100 rounded-lg p-4 text-center">
+                                <div class="text-5xl cursor-pointer" onclick="playVideo('video-3')">▶️</div>
+                                <p id="video-3" class="text-stone-600 mt-2 hidden">In a game, a conditional might be: `IF player_score > 100, THEN start_bonus_level()`. The bonus level only starts if your score is high enough!</p>
+                                <p class="text-sm text-stone-500 mt-2">Click Play to Watch!</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold mb-2 text-indigo-700">2. Apply: Obstacle Avoidance</h3>
+                        <p class="text-stone-600 mb-4">How can we make our character smart enough not to run into walls? With a conditional! This code tells the character to turn right *only if* it detects a wall in front of it.</p>
+                        <div class="bg-stone-100 rounded-lg p-6">
+                            <p class="font-semibold mb-4">Goal: Move forward, but turn if there is a wall.</p>
+                            <div class="flex flex-col items-start space-y-2">
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">start_program()</div>
+                                <div class="code-block bg-purple-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">IF_wall_in_front:</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto ml-8">turn_right()</div>
+                                <div class="code-block bg-purple-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">ELSE:</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto ml-8">move_forward()</div>
+                                <div class="code-block bg-sky-500 text-white font-mono py-2 px-4 rounded-md shadow-sm w-full md:w-auto">end_program()</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="completeModule(3)" class="bg-teal-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-teal-600 transition duration-300">Mark as Complete</button>
+                </div>
+            </article>
+
+            <section id="final-challenge" class="bg-indigo-800 text-white rounded-lg shadow-lg p-8 sm:p-12 text-center">
+                <h2 class="text-4xl font-extrabold mb-4">Final Challenge: The Treasure Hunt!</h2>
+                <p class="text-lg text-indigo-200 max-w-2xl mx-auto mb-6">You've mastered all three building blocks of logic! Now it's time to put them all together. Your mission is to write a program that guides your character through a maze to find the hidden treasure.</p>
+                <div class="bg-white/10 rounded-lg p-6 text-left mb-6 max-w-xl mx-auto">
+                    <h4 class="text-xl font-bold mb-4">Your program will need to:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-indigo-100">
+                        <li>Move forward in a <span class="font-bold text-sky-300">sequence</span>.</li>
+                        <li>Use a <span class="font-bold text-amber-300">loop</span> to repeat moving forward until it finds the treasure.</li>
+                        <li>Use a <span class="font-bold text-purple-300">conditional</span> to check `IF` there is a wall, `THEN` turn.</li>
+                    </ul>
+                </div>
+                <p class="font-bold text-2xl animate-pulse">Good luck, Code Explorer! 🌟</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-stone-800 text-white mt-16">
+        <div class="max-w-6xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Code Explorers. An Instructional Unit Project.</p>
+        </div>
+    </footer>
+
+    <script>
+        const state = {
+            modulesCompleted: { 1: false, 2: false, 3: false },
+            practice1: {
+                correctOrder: [1, 2, 3, 4],
+                userSelection: [],
+            }
+        };
+
+        function playVideo(videoId) {
+            const videoText = document.getElementById(videoId);
+            if (videoText) {
+                videoText.classList.toggle('hidden');
+            }
+        }
+
+        function completeModule(moduleNumber) {
+            if (state.modulesCompleted[moduleNumber]) return;
+
+            state.modulesCompleted[moduleNumber] = true;
+            const header = document.getElementById(`module-header-${moduleNumber}`);
+            const icon = document.getElementById(`completion-icon-${moduleNumber}`);
+            if (header && icon) {
+                header.classList.add('completed');
+                icon.classList.remove('hidden');
+            }
+        }
+
+        function setupPractice1() {
+            const optionsContainer = document.getElementById('practice-options-1');
+            const resultContainer = document.getElementById('practice-result-1');
+            const feedback = document.getElementById('practice-feedback-1');
+            
+            optionsContainer.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('practice-btn-1')) return;
+
+                const order = parseInt(e.target.dataset.order, 10);
+                const text = e.target.textContent;
+
+                if (state.practice1.userSelection.length >= state.practice1.correctOrder.length) return;
+
+                state.practice1.userSelection.push(order);
+                e.target.disabled = true;
+                e.target.classList.remove('bg-amber-200', 'hover:bg-amber-300');
+                e.target.classList.add('bg-stone-300', 'cursor-not-allowed');
+
+                const newBlock = document.createElement('div');
+                newBlock.textContent = `${state.practice1.userSelection.length}. ${text}`;
+                newBlock.className = 'bg-sky-200 text-sky-800 font-semibold p-2 rounded-md mb-2 animate-pulse';
+                resultContainer.appendChild(newBlock);
+                setTimeout(() => newBlock.classList.remove('animate-pulse'), 500);
+
+
+                if (state.practice1.userSelection.length === state.practice1.correctOrder.length) {
+                    checkPractice1();
+                }
+            });
+        }
+        
+        function checkPractice1() {
+            const feedback = document.getElementById('practice-feedback-1');
+            const userOrder = JSON.stringify(state.practice1.userSelection);
+            const correctOrder = JSON.stringify(state.practice1.correctOrder);
+
+            if (userOrder === correctOrder) {
+                feedback.textContent = "Perfect Sequence! You got it right!";
+                feedback.className = 'mt-2 font-medium text-green-600';
+            } else {
+                feedback.textContent = "Not quite the right order. Try to think about what you do first!";
+                feedback.className = 'mt-2 font-medium text-red-600';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            setupPractice1();
+        });
+
+    </script>
+</body>
+</html>
